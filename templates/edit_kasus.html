@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Kasus - Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom border-0">
+                <div class="card-header text-white" style="background: #D2691E;">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil"></i> Edit Kasus
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- UPDATED: action pakai kasus.id -->
+                    <form action="/edit-kasus/{{ kasus.id }}" method="POST">
+                        <div class="row">
+                            <!-- Modal -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-cash-stack"></i> Modal Awal (Rp)
+                                </label>
+                                <!-- UPDATED: value pakai modal -->
+                                <input type="number" 
+                                       class="form-control" 
+                                       name="modal" 
+                                       value="{{ kasus.modal }}" 
+                                       required 
+                                       min="100000"
+                                       step="10000">
+                            </div>
+
+                            <!-- UPDATED: Bidang - Dari database, auto-select berdasarkan data kasus -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-briefcase"></i> Bidang Usaha
+                                </label>
+                                <select class="form-select" name="id_bidang" required>
+                                    <option value="">-- Pilih --</option>
+                                    {% for bidang in bidang_list %}
+                                        <!-- 
+                                            bidang[0] = id_bidang
+                                            bidang[1] = nama_bidang
+                                            kasus.bidang_usaha = nama bidang dari JOIN query
+                                            Kalau nama cocok, tambahkan 'selected' 
+                                        -->
+                                        <option value="{{ bidang[0] }}" 
+                                            {% if kasus.bidang_usaha == bidang[1] %}selected{% endif %}>
+                                            {{ bidang[1] }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- UPDATED: Lokasi - Dari database, auto-select berdasarkan data kasus -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-geo-alt"></i> Lokasi Usaha
+                                </label>
+                                <select class="form-select" name="id_lokasi" required>
+                                    <option value="">-- Pilih --</option>
+                                    {% for lokasi in lokasi_list %}
+                                        <!-- 
+                                            lokasi[0] = id_lokasi
+                                            lokasi[1] = nama_lokasi
+                                            Kalau nama cocok sama data kasus, tambahkan 'selected'
+                                        -->
+                                        <option value="{{ lokasi[0] }}" 
+                                            {% if kasus.lokasi_usaha == lokasi[1] %}selected{% endif %}>
+                                            {{ lokasi[1] }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- UPDATED: Kecamatan - Dari database, auto-select berdasarkan data kasus -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-pin-map"></i> Kecamatan
+                                </label>
+                                <select class="form-select" name="id_kecamatan" required>
+                                    <option value="">-- Pilih --</option>
+                                    {% for kecamatan in kecamatan_list %}
+                                        <!-- 
+                                            kecamatan[0] = id_kecamatan
+                                            kecamatan[1] = nama_kecamatan
+                                            Kalau nama cocok sama data kasus, tambahkan 'selected'
+                                        -->
+                                        <option value="{{ kecamatan[0] }}" 
+                                            {% if kasus.kecamatan_usaha == kecamatan[1] %}selected{% endif %}>
+                                            {{ kecamatan[1] }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Persaingan - Tetap hardcoded karena cuma 3 pilihan -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-people"></i> Tingkat Persaingan
+                                </label>
+                                <select class="form-select" name="persaingan" required>
+                                    <option value="">-- Pilih --</option>
+                                    <option value="Rendah" {% if kasus.tingkat_persaingan == 'Rendah' %}selected{% endif %}>Rendah</option>
+                                    <option value="Sedang" {% if kasus.tingkat_persaingan == 'Sedang' %}selected{% endif %}>Sedang</option>
+                                    <option value="Tinggi" {% if kasus.tingkat_persaingan == 'Tinggi' %}selected{% endif %}>Tinggi</option>
+                                </select>
+                            </div>
+
+                            <!-- Risiko - Tetap hardcoded karena cuma 3 pilihan -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-exclamation-triangle"></i> Tingkat Risiko
+                                </label>
+                                <select class="form-select" name="risiko" required>
+                                    <option value="">-- Pilih --</option>
+                                    <option value="Rendah" {% if kasus.resiko == 'Rendah' %}selected{% endif %}>Rendah</option>
+                                    <option value="Sedang" {% if kasus.resiko == 'Sedang' %}selected{% endif %}>Sedang</option>
+                                    <option value="Tinggi" {% if kasus.resiko == 'Tinggi' %}selected{% endif %}>Tinggi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-lg" style="background: #D2691E; color: white;">
+                                <i class="bi bi-save"></i> Update Kasus
+                            </button>
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

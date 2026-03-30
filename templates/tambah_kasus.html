@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Tambah Kasus - Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom border-0">
+                <div class="card-header text-white" style="background: #8B4513;">
+                    <h4 class="mb-0">
+                        <i class="bi bi-plus-circle"></i> Tambah Kasus Baru
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/tambah-kasus" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-cash-stack"></i> Modal Awal (Rp)
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       name="modal" 
+                                       placeholder="500000" 
+                                       required 
+                                       min="100000"
+                                       step="10000">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-briefcase"></i> Bidang Usaha
+                                </label>
+                                <select class="form-select form-select-lg" id="bidang" name="id_bidang" required>
+                                    <option value="">-- Pilih bidang --</option>
+                                    {% for bidang in bidang_list %}
+                                        <option value="{{ bidang[0] }}">{{ bidang[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-geo-alt"></i> Lokasi Usaha
+                                </label>
+                                <select class="form-select form-select-lg" id="lokasi" name="id_lokasi" required>
+                                    <option value="">-- Pilih lokasi --</option>
+                                    {% for lokasi in lokasi_list %}
+                                        <option value="{{ lokasi[0] }}">{{ lokasi[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-pin-map"></i> Kecamatan
+                                </label>
+                                <select class="form-select form-select-lg" id="kecamatan" name="id_kecamatan" required>
+                                    <option value="">-- Pilih kecamatan --</option>
+                                    {% for kecamatan in kecamatan_list %}
+                                        <option value="{{ kecamatan[0] }}">{{ kecamatan[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-people"></i> Tingkat Persaingan
+                                </label>
+                                <select class="form-select" name="persaingan" required>
+                                    <option value="">-- Pilih --</option>
+                                    <option value="Rendah">Rendah</option>
+                                    <option value="Sedang">Sedang</option>
+                                    <option value="Tinggi">Tinggi</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-exclamation-triangle"></i> Tingkat Risiko
+                                </label>
+                                <select class="form-select" name="risiko" required>
+                                    <option value="">-- Pilih --</option>
+                                    <option value="Rendah">Rendah</option>
+                                    <option value="Sedang">Sedang</option>
+                                    <option value="Tinggi">Tinggi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-lg" style="background: #8B4513; color: white;">
+                                <i class="bi bi-save"></i> Simpan Kasus
+                            </button>
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

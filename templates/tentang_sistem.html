@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Tentang Sistem - Sistem UMKM{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card card-custom border-0">
+                <div class="card-header text-white text-center py-4" style="background: #D2691E;">
+                    <h3 class="mb-0">
+                        <i class="bi bi-info-circle"></i> 
+                        Tentang Sistem Rekomendasi UMKM
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Deskripsi Sistem -->
+                    <section class="mb-5">
+                        <h4 class="mb-3" style="color: #8B4513;">
+                            <i class="bi bi-gear"></i> Apa itu Sistem Rekomendasi Bisnis UMKM?
+                        </h4>
+                        <p class="text-justify">
+                            Sistem Rekomendasi Bisnis UMKM adalah aplikasi berbasis web yang membantu calon pengusaha UMKM 
+                            untuk mendapatkan rekomendasi bisnis yang tepat berdasarkan modal, bidang usaha, 
+                            dan lokasi yang mereka miliki.
+                        </p>
+                    </section>
+
+                    <!-- Metode CBR -->
+                    <section class="mb-5">
+                        <h4 class="mb-3" style="color: #8B4513;">
+                            <i class="bi bi-cpu"></i> Metode Case-Based Reasoning (CBR)
+                        </h4>
+                        <p>
+                            Sistem ini menggunakan metode <strong>CBR (Case-Based Reasoning)</strong>, 
+                            yaitu metode yang mencari solusi dengan membandingkan kasus baru dengan kasus-kasus 
+                            yang sudah ada sebelumnya.
+                        </p>
+                        <div class="alert alert-info" style="background: #d2691e6c;">
+                            <strong>Cara Kerja:</strong>
+                            <ol class="mb-0 mt-2">
+                                <li>Anda memasukkan data (modal, bidang usaha, lokasi usaha, kecamatan)</li>
+                                <li>Sistem mencari kasus lama yang paling mirip</li>
+                                <li>Sistem menghitung tingkat kecocokan (similarity)</li>
+                                <li>Sistem memberikan rekomendasi berdasarkan kasus yang paling cocok</li>
+                                <li>Sistem juga memberikan rekomendasi alternatif untuk pilihan lain</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <!-- Fitur
+                    <section class="mb-5">
+                        <h4 class="mb-3" style="color: #8B4513;">
+                            <i class="bi bi-stars"></i> Fitur Sistem
+                        </h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card border-primary h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary">
+                                            <i class="bi bi-search"></i> Pencarian Rekomendasi
+                                        </h6>
+                                        <p class="card-text small mb-0">
+                                            Temukan rekomendasi bisnis berdasarkan kriteria Anda dengan modal minimal 100 ribu
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-success h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-success">
+                                            <i class="bi bi-lightbulb"></i> Rekomendasi Alternatif
+                                        </h6>
+                                        <p class="card-text small mb-0">
+                                            Dapatkan hingga 3 pilihan bisnis untuk keputusan yang lebih baik
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-warning h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-warning">
+                                            <i class="bi bi-shield-check"></i> Prediksi Cerdas
+                                        </h6>
+                                        <p class="card-text small mb-0">
+                                            Sistem memprediksi tingkat persaingan & risiko berdasarkan lokasi usaha
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-danger h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-danger">
+                                            <i class="bi bi-file-earmark-pdf"></i> Download PDF
+                                        </h6>
+                                        <p class="card-text small mb-0">
+                                            Unduh hasil rekomendasi dalam format PDF untuk dokumentasi
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section> -->
+
+                    <!-- Manfaat -->
+                    <section class="mb-4">
+                        <h4 class="mb-3" style="color: #8B4513;">
+                            <i class="bi bi-trophy"></i> Manfaat Sistem
+                        </h4>
+                        <ul>
+                            <li class="mb-2">Membantu calon pengusaha membuat keputusan bisnis yang lebih baik</li>
+                            <li class="mb-2">Mengurangi risiko kegagalan bisnis dengan rekomendasi berbasis data</li>
+                            <li class="mb-2">Memberikan informasi tingkat persaingan dan risiko di lokasi tertentu</li>
+                            <li class="mb-2">Mempercepat proses analisis kelayakan bisnis</li>
+                            <li class="mb-2">Memberikan pilihan alternatif untuk pertimbangan yang lebih matang</li>
+                        </ul>
+                    </section>
+
+                    <div class="text-center">
+                        <a href="/" class="btn btn-success btn-lg me-2" style="background: #D2691E;">
+                            <i class="bi bi-house"></i> Kembali ke Home
+                        </a>
+                        <a href="/index" class="btn btn-success btn-lg me-2" style="background: #D2691E;">
+                            <i class="bi bi-search"></i> Coba Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

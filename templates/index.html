@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Cari Rekomendasi - Sistem UMKM{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom border-0">
+                <div class="card-header text-white text-center py-4" style="background: #D2691E;">
+                    <h3 class="mb-0">
+                        <!-- <i class="bi bi-clipboard-data"></i>  -->
+                        Form Pencarian Rekomendasi Bisnis
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/proses" method="POST">
+                        <!-- Modal -->
+                        <div class="mb-4">
+                            <label for="modal" class="form-label fw-bold">
+                                <i class="bi bi-cash-stack text-success"></i> Modal Awal Anda (Rp)
+                            </label>
+                            <input type="text" 
+                                class="form-control form-control-lg" 
+                                id="modal_display" 
+                                placeholder="Contoh: 500.000" 
+                                required
+                                autocomplete="off">
+                            <!-- input hidden ini yang dikirim ke server (tanpa titik) -->
+                            <input type="hidden" id="modal" name="modal">
+                            <div class="form-text">Minimal Rp 100.000 — Ketik angka, titik otomatis muncul</div>
+                        </div>
+
+                        <!-- Bidang Usaha -->
+                        <div class="mb-4">
+                            <label for="bidang" class="form-label fw-bold">
+                                <i class="bi bi-briefcase text-primary"></i> Rencana Bidang Usaha Anda
+                            </label>
+                            <select class="form-select form-select-lg" id="bidang" name="id_bidang" required>
+                                <option value="">-- Pilih Bidang --</option>
+                                {% for bidang in bidang_list %}
+                                    <option value="{{ bidang[0] }}">{{ bidang[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Lokasi -->
+                        <div class="mb-4">
+                            <label for="lokasi" class="form-label fw-bold">
+                                <i class="bi bi-geo-alt text-danger"></i> Rencana Lokasi Usaha Anda
+                            </label>
+                            <select class="form-select form-select-lg" id="lokasi" name="id_lokasi" required>
+                                <option value="">-- Pilih lokasi --</option>
+                                {% for lokasi in lokasi_list %}
+                                    <option value="{{ lokasi[0] }}">{{ lokasi[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Kecamatan -->
+                        <div class="mb-4">
+                            <label for="kecamatan" class="form-label fw-bold">
+                                <i class="bi bi-pin-map text-warning"></i> Kecamatan Usaha Anda
+                            </label>
+                            <select class="form-select form-select-lg" id="kecamatan" name="id_kecamatan" required>
+                                <option value="">-- Pilih kecamatan --</option>
+                                {% for kecamatan in kecamatan_list %}
+                                    <option value="{{ kecamatan[0] }}">{{ kecamatan[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg" style="background: #D2691E; color: white; border-radius: 25px; padding: 10px 30px;">
+                                <i class="bi bi-search"></i> Cari Rekomendasi
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-arrow-left"></i> Kembali
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card card-custom border-0 mt-4">
+                <div class="card-body">
+                    <h6 class="mb-3" style="color: #8B4513;">
+                        <i class="bi bi-info-circle"></i> Informasi:
+                    </h6>
+                    <ul class="mb-0 text-muted small">
+                        <li>Sistem akan mencari kasus bisnis yang paling mirip dengan kriteria Rencana Bisnis Anda</li>
+                        <li>Rekomendasi berdasarkan data kasus UMKM yang sudah ada</li>
+                        <li>Semakin banyak data kasus, semakin akurat rekomendasinya</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const modalDisplay = document.getElementById('modal_display');
+const modalHidden  = document.getElementById('modal');
+
+// Format angka dengan titik saat user mengetik
+modalDisplay.addEventListener('input', function() {
+    let value = this.value.replace(/\D/g, ''); // hapus semua selain angka
+    if (value) {
+        this.value = parseInt(value).toLocaleString('id-ID'); // tambah titik
+    }
+    modalHidden.value = value; // simpan angka bersih ke hidden input
+});
+
+// Pastikan hidden input terisi sebelum form dikirim
+document.querySelector('form').addEventListener('submit', function(e) {
+    let raw = modalDisplay.value.replace(/\./g, '');
+    if (!raw || parseInt(raw) < 100000) {
+        e.preventDefault();
+        alert('Modal minimal Rp 100.000');
+        return;
+    }
+    modalHidden.value = raw;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Login Admin - Sistem UMKM{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card-header text-white text-center py-4" style="background: #f0dfd3;">
+                <div class="card-header text-white text-center py-4" style="background: #D2691E;">
+                    <h4 class="mb-0">
+                        <i class="bi bi-shield-lock"></i> Login Admin
+                    </h4>
+                </div>
+                <div class="card-body p-5">
+                    <form action="/login" method="POST">
+                        <div class="mb-3" style="color: #8B4513;">
+                            <label for="username" class="form-label">
+                                <i class="bi bi-person"></i> Username
+                            </label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="username" 
+                                   name="username" 
+                                   placeholder="Masukkan username" 
+                                   required 
+                                   autofocus>
+                        </div>
+
+                        <div class="mb-3" style="color: #8B4513;">
+                            <label for="password" class="form-label">
+                                <i class="bi bi-key"></i> Password
+                            </label>
+                            <input type="password" 
+                                   class="form-control form-control-lg" 
+                                   id="password" 
+                                   name="password" 
+                                   placeholder="Masukkan password" 
+                                   required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg" style="background: #D2691E; color: white;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center text-muted">
+                    <small>
+                        <i class="bi bi-info-circle"></i> 
+                        Hanya untuk admin sistem
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

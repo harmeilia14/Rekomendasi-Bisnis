@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}Hasil Rekomendasi - Sistem UMKM{% endblock %}
+
+{% block extra_css %}
+<style>
+    .similarity-meter {
+        height: 24px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #e9ecef;
+    }
+    .similarity-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #28a745, #20c997);
+        transition: width 1.2s ease;
+    }
+    .info-badge { font-size: 0.95rem; padding: 9px 18px; }
+    .card-alternatif { border-left: 4px solid #D2691E; transition: box-shadow 0.2s; }
+    .card-alternatif:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- HEADER -->
+            <div class="text-center text-white mb-4">
+                <h2 class="fw-bold">
+                    <i class="bi bi-check-circle"></i> Hasil Rekomendasi Bisnis UMKM
+                </h2>
+                <p class="lead">Analisis Berbasis Case-Based Reasoning (CBR)</p>
+            </div>
+
+            <!-- DATA INPUT USER -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header text-white" style="background: #6c757d;">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Data Yang Anda Input</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3 text-center">
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-1">Modal Awal</small>
+                                <h6 class="mb-0 text-success">
+                                    Rp {{ "{:,}".format(data.input_user.modal).replace(',', '.') }}
+                                </h6>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-1">Bidang Usaha</small>
+                                <h6 class="mb-0 text-primary">{{ data.input_user.bidang }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-1">Lokasi Usaha</small>
+                                <h6 class="mb-0 text-danger">{{ data.input_user.lokasi }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-1">Kecamatan</small>
+                                <h6 class="mb-0 text-warning">{{ data.input_user.kecamatan }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if data.utama %}
+
+            <!-- REKOMENDASI UTAMA -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header text-white" style="background: #28a745;">
+                    <h5 class="mb-0"><i class="bi bi-star-fill"></i> Rekomendasi</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <!-- Bidang rekomendasi -->
+                    <div class="text-center mb-4">
+                        <small class="text-muted d-block mb-2">Bidang Usaha yang Direkomendasikan</small>
+                        <span class="badge bg-success fs-5 px-4 py-2">
+                            <i class="bi bi-briefcase-fill"></i> {{ data.utama.bidang }}
+                        </span>
+                    </div>
+
+                    <!-- Detail kasus: modal, bidang, lokasi, kecamatan -->
+                    <div class="row g-2 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 bg-light rounded text-center">
+                                <small class="text-muted d-block">Modal Kasus</small>
+                                <small class="fw-bold text-success">
+                                    Rp {{ "{:,}".format(data.utama.modal).replace(',', '.') }}
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 bg-light rounded text-center">
+                                <small class="text-muted d-block">Bidang</small>
+                                <small class="fw-bold text-primary">{{ data.utama.bidang }}</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 bg-light rounded text-center">
+                                <small class="text-muted d-block">Lokasi</small>
+                                <small class="fw-bold text-danger">{{ data.utama.lokasi }}</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-2 bg-light rounded text-center">
+                                <small class="text-muted d-block">Kecamatan</small>
+                                <small class="fw-bold text-warning">{{ data.utama.kecamatan }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tingkat kecocokan -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted">Tingkat Kecocokan</small>
+                            <strong class="text-success">{{ "%.2f"|format(data.utama.similarity * 100) }}%</strong>
+                        </div>
+                        <div class="similarity-meter">
+                            <div class="similarity-fill" id="mainFill"
+                                 style="width: {{ (data.utama.similarity * 100)|round|int }}%"></div>
+                        </div>
+                        <div class="text-center mt-2">
+                            {% if data.utama.similarity >= 0.8 %}
+                                <span class="badge bg-success">Sangat Cocok</span>
+                            {% elif data.utama.similarity >= 0.6 %}
+                                <span class="badge bg-info">Cocok</span>
+                            {% elif data.utama.similarity >= 0.4 %}
+                                <span class="badge bg-warning">Cukup Cocok</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Kurang Cocok</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Risiko & Persaingan -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="bi bi-people" style="font-size: 2rem; color: #6c757d;"></i>
+                                <h6 class="mt-2 mb-2 text-muted">Tingkat Persaingan</h6>
+                                {% if data.utama.persaingan == 'Rendah' %}
+                                    <span class="badge bg-success info-badge">
+                                        <i class="bi bi-arrow-down-circle"></i> {{ data.utama.persaingan }}
+                                    </span>
+                                {% elif data.utama.persaingan == 'Sedang' %}
+                                    <span class="badge bg-warning info-badge">
+                                        <i class="bi bi-dash-circle"></i> {{ data.utama.persaingan }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger info-badge">
+                                        <i class="bi bi-arrow-up-circle"></i> {{ data.utama.persaingan }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="bi bi-exclamation-triangle" style="font-size: 2rem; color: #6c757d;"></i>
+                                <h6 class="mt-2 mb-2 text-muted">Tingkat Risiko</h6>
+                                {% if data.utama.risiko == 'Rendah' %}
+                                    <span class="badge bg-success info-badge">
+                                        <i class="bi bi-shield-check"></i> {{ data.utama.risiko }}
+                                    </span>
+                                {% elif data.utama.risiko == 'Sedang' %}
+                                    <span class="badge bg-warning info-badge">
+                                        <i class="bi bi-shield"></i> {{ data.utama.risiko }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger info-badge">
+                                        <i class="bi bi-shield-x"></i> {{ data.utama.risiko }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kesimpulan -->
+                    <div class="alert alert-success mb-0">
+                        <h6 class="alert-heading"><i class="bi bi-lightbulb"></i> Kesimpulan</h6>
+                        <p class="mb-0">
+                            Berdasarkan modal <strong>Rp {{ "{:,}".format(data.input_user.modal).replace(',', '.') }}</strong>
+                            di <strong>{{ data.input_user.lokasi }}</strong>, Kecamatan <strong>{{ data.input_user.kecamatan }}</strong>,
+                            sistem merekomendasikan bidang usaha <strong>{{ data.utama.bidang }}</strong>
+                            dengan tingkat kecocokan <strong>{{ "%.2f"|format(data.utama.similarity * 100) }}%</strong>,
+                            tingkat persaingan <strong>{{ data.utama.persaingan }}</strong>,
+                            dan risiko <strong>{{ data.utama.risiko }}</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REKOMENDASI ALTERNATIF -->
+            {% if data.alternatif and data.alternatif|length > 0 %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header text-white" style="background: #D2691E;">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Rekomendasi Alternatif</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-4">
+                        <i class="bi bi-info-circle"></i>
+                        Bidang usaha lain yang bisa dipertimbangkan berdasarkan profil Anda:
+                    </p>
+
+                    {% for alt in data.alternatif %}
+                    <div class="card card-alternatif mb-3">
+                        <div class="card-body p-3">
+
+                            <!-- Header: nama bidang + % similarity -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0" style="color: #8B4513;">
+                                    <i class="bi bi-arrow-right-circle-fill"></i>
+                                    Alternatif {{ loop.index }} — <strong>{{ alt.bidang }}</strong>
+                                </h6>
+                                <span class="badge bg-warning text-dark px-3 py-2">
+                                    {{ "%.2f"|format(alt.similarity * 100) }}% cocok
+                                </span>
+                            </div>
+
+                            <!-- Progress bar similarity -->
+                            <div class="similarity-meter mb-3">
+                                <div class="similarity-fill"
+                                     style="width: {{ (alt.similarity * 100)|round|int }}%;
+                                            background: linear-gradient(90deg, #D2691E, #ff9f43);">
+                                </div>
+                            </div>
+
+                            <!-- Detail: modal, bidang, lokasi, kecamatan -->
+                            <div class="row g-2 mb-3">
+                                <div class="col-6 col-md-3">
+                                    <div class="p-2 bg-light rounded text-center">
+                                        <small class="text-muted d-block">Modal</small>
+                                        <small class="fw-bold text-success">
+                                            Rp {{ "{:,}".format(alt.modal).replace(',', '.') }}
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="p-2 bg-light rounded text-center">
+                                        <small class="text-muted d-block">Bidang</small>
+                                        <small class="fw-bold text-primary">{{ alt.bidang }}</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="p-2 bg-light rounded text-center">
+                                        <small class="text-muted d-block">Lokasi</small>
+                                        <small class="fw-bold text-danger">{{ alt.lokasi }}</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="p-2 bg-light rounded text-center">
+                                        <small class="text-muted d-block">Kecamatan</small>
+                                        <small class="fw-bold text-warning">{{ alt.kecamatan }}</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risiko & Persaingan -->
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted d-block">Persaingan</small>
+                                        {% if alt.persaingan == 'Rendah' %}
+                                            <span class="badge bg-success">{{ alt.persaingan }}</span>
+                                        {% elif alt.persaingan == 'Sedang' %}
+                                            <span class="badge bg-warning">{{ alt.persaingan }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">{{ alt.persaingan }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted d-block">Risiko</small>
+                                        {% if alt.risiko == 'Rendah' %}
+                                            <span class="badge bg-success">{{ alt.risiko }}</span>
+                                        {% elif alt.risiko == 'Sedang' %}
+                                            <span class="badge bg-warning">{{ alt.risiko }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">{{ alt.risiko }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <div class="alert alert-warning">
+                <h5><i class="bi bi-exclamation-triangle"></i> Tidak Ada Kasus yang Mirip</h5>
+                <p class="mb-0">{{ data.pesan }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-grid gap-3">
+                        <a href="/download-pdf" class="btn btn-lg" style="background: #D2691E; color: white;">
+                            <i class="bi bi-download"></i> Download Hasil (PDF)
+                        </a>
+                        <a href="/index" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Cari Rekomendasi Lain
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-house"></i> Kembali ke Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fill = document.getElementById('mainFill');
+    if (fill) {
+        const target = fill.style.width;
+        fill.style.width = '0%';
+        setTimeout(() => { fill.style.width = target; }, 100);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Sistem Rekomendasi UMKM{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header -->
+            <div class="text-center text-white mb-5">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-lightbulb"></i> 
+                    Sistem Rekomendasi Bisnis UMKM
+                </h1>
+                <p class="lead">
+                    Temukan rekomendasi bisnis UMKM yang tepat berdasarkan modal dan lokasi Anda
+                </p>
+            </div>
+
+            <!-- Main Cards -->
+            <div class="row g-4">
+                <!-- Card Cari Rekomendasi -->
+                <div class="col-md-6">
+                    <div class="card card-custom h-100 border-0">
+                        <div class="card-body text-center p-5">
+                            <div class="mb-4">
+                                <i class="bi bi-search text-primary" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="card-title mb-3">Cari Rekomendasi</h3>
+                            <p class="card-text text-muted mb-4">
+                                Dapatkan rekomendasi bisnis UMKM yang sesuai dengan modal, bidang usaha, dan lokasi Anda
+                            </p>
+                            <a href="/index" class="btn btn-lg" style="background: #D2691E; color: white; border-radius: 25px; padding: 10px 30px;">
+                                <i class="bi bi-arrow-right-circle"></i> Mulai Cari
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Tentang Sistem -->
+                <div class="col-md-6">
+                    <div class="card card-custom h-100 border-0" style="background: #FFF8DC;">
+                        <div class="card-body text-center p-5">
+                            <div class="mb-4">
+                                <i class="bi bi-info-circle text-success" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="card-title mb-3">Tentang Sistem</h3>
+                            <p class="card-text text-muted mb-4">
+                                Pelajari bagaimana sistem ini bekerja menggunakan metode CBR untuk memberikan rekomendasi
+                            </p>
+                            <a href="/tentang-sistem" class="btn btn-lg" style="background: #D2691E; color: white; border-radius: 25px; padding: 10px 30px;">
+                                <i class="bi bi-book"></i> Pelajari Lebih Lanjut
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="card card-custom border-0 mt-4">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <i class="bi bi-speedometer2 text-info" style="font-size: 2.5rem;"></i>
+                            <h5 class="mt-2">Cepat & Akurat</h5>
+                            <p class="text-muted small mb-0">Rekomendasi berbasis data kasus nyata</p>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <i class="bi bi-shield-check text-success" style="font-size: 2.5rem;"></i>
+                            <h5 class="mt-2">Terpercaya</h5>
+                            <p class="text-muted small mb-0">Menggunakan metode CBR yang teruji</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="bi bi-graph-up text-warning" style="font-size: 2.5rem;"></i>
+                            <h5 class="mt-2">Berkembang</h5>
+                            <p class="text-muted small mb-0">Database terus diperbarui</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Admin - Sistem UMKM{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        border-left: 4px solid;
+        transition: transform 0.2s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .table-actions .btn {
+        padding: 5px 10px;
+        font-size: 0.875rem;
+    }
+
+    .pagination .page-item .page-link {
+    color: #D2691E;
+    border-color: #D2691E;
+    }
+    .pagination .page-item.active .page-link {
+        background-color: #D2691E;
+        border-color: #D2691E;
+        color: white;
+    }
+    .pagination .page-item .page-link:hover {
+        background-color: #f5e6dc;
+        color: #8B4513;
+        border-color: #D2691E;
+    }
+    .pagination .page-item.disabled .page-link {
+        color: #ccc;
+        border-color: #ddd;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Dashboard -->
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-white fw-bold">
+                <i class="bi bi-speedometer2"></i> Dashboard Admin
+            </h2>
+            <p class="text-white-50">Selamat datang, {{ session.admin_username }}!</p>
+        </div>
+    </div>
+
+    <!-- Statistik Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card stat-card border-0" style="border-left-color: #28a745 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Total Kasus</h6>
+                            <h3 class="mb-0">{{ kasus_list|length }}</h3>
+                        </div>
+                        <div>
+                            <i class="bi bi-database text-success" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card stat-card border-0" style="border-left-color: #007bff !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Kasus Bulan Ini</h6>
+                            <h3 class="mb-0">
+                                {% set count = namespace(value=0) %}
+                                {% for kasus in kasus_list %}
+                                    {% if kasus.created_at.month == now().month and kasus.created_at.year == now().year %}
+                                        {% set count.value = count.value + 1 %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ count.value }}
+                            </h3>
+                        </div>
+                        <div>
+                            <i class="bi bi-calendar-check text-primary" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="col-md-3">
+            <div class="card stat-card border-0" style="border-left-color: #ffc107 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Bidang Usaha</h6>
+                            <h3 class="mb-0">
+                                {% set bidang_unique = [] %}
+                                {% for kasus in kasus_list %}
+                                    {% if kasus.bidang_usaha not in bidang_unique %}
+                                        {% set _ = bidang_unique.append(kasus.bidang_usaha) %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ bidang_unique|length }}
+                            </h3>
+                        </div>
+                        <div>
+                            <i class="bi bi-briefcase text-warning" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card border-0" style="border-left-color: #dc3545 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Lokasi Usaha</h6>
+                            <h3 class="mb-0">
+                                {% set lokasi_unique = [] %}
+                                {% for kasus in kasus_list %}
+                                    {% if kasus.lokasi_usaha not in lokasi_unique %}
+                                        {% set _ = lokasi_unique.append(kasus.lokasi_usaha) %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ lokasi_unique|length }}
+                            </h3>
+                        </div>
+                        <div>
+                            <i class="bi bi-geo-alt text-danger" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+    </div>
+
+    <!-- Menu Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card card-custom border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-plus-circle text-success" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Tambah Kasus Baru</h5>
+                    <p class="text-muted small">Tambahkan data kasus UMKM baru</p>
+                    <a href="/tambah-kasus" class="mb-3" style="color: #8B4513;">
+                        <i class="bi bi-plus"></i> Tambah Kasus
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card card-custom border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-sliders text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Pengaturan Bobot</h5>
+                    <p class="text-muted small">Atur bobot perhitungan CBR</p>
+                    <a href="/pengaturan-bobot" class="mb-3" style="color: #8B4513;">
+                        <i class="bi bi-gear"></i> Atur Bobot
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="col-md-4">
+            <div class="card card-custom border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-box-arrow-right text-danger" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Logout</h5>
+                    <p class="text-muted small">Keluar dari dashboard admin</p>
+                    <a href="/logout" class="mb-3" style="color: #8B4513;">
+                        <i class="bi bi-power"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div> -->
+    </div>
+
+    <!-- Tabel Data Kasus -->
+    <div class="card card-custom border-0">
+        <div class="card-header text-white d-flex justify-content-between align-items-center" style="background: #D2691E;">
+            <h5 class="mb-0">
+                <i class="bi bi-table"></i> Data Kasus Lama
+            </h5>
+            <a href="/tambah-kasus" class="btn btn-light btn-sm">
+                <i class="bi bi-plus"></i> Tambah
+            </a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="5%">#</th>
+                            <th>Modal</th>
+                            <th>Bidang</th>
+                            <th>Lokasi</th>
+                            <th>Kecamatan</th>
+                            <th>Persaingan</th>
+                            <th>Risiko</th>
+                            <th>Tanggal</th>
+                            <th width="15%" class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBody">
+                        {% if kasus_list %}
+                            {% for kasus in kasus_list %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>Rp {{ "{:,}".format(kasus.modal).replace(',', '.') }}</td>
+                                <td>{{ kasus.bidang_usaha }}</td>
+                                <td>{{ kasus.lokasi_usaha }}</td>
+                                <td>{{ kasus.kecamatan_usaha }}</td>
+                                <td>
+                                    {% if kasus.tingkat_persaingan %}
+                                        {% if kasus.tingkat_persaingan == 'Rendah' %}
+                                            <span class="badge bg-success">{{ kasus.tingkat_persaingan }}</span>
+                                        {% elif kasus.tingkat_persaingan == 'Sedang' %}
+                                            <span class="badge bg-warning">{{ kasus.tingkat_persaingan }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">{{ kasus.tingkat_persaingan }}</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if kasus.resiko %}
+                                        {% if kasus.resiko == 'Rendah' %}
+                                            <span class="badge bg-success">{{ kasus.resiko }}</span>
+                                        {% elif kasus.resiko == 'Sedang' %}
+                                            <span class="badge bg-warning">{{ kasus.resiko }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">{{ kasus.resiko }}</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ kasus.created_at.strftime('%d-%m-%Y') }}</td>
+                                <td class="text-center table-actions">
+                                    <a href="/edit-kasus/{{ kasus.id }}" 
+                                       class="btn btn-warning btn-sm" 
+                                       title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="/hapus-kasus/{{ kasus.id }}" 
+                                       class="btn btn-danger btn-sm" 
+                                       onclick="return confirm('Yakin hapus kasus ini?')"
+                                       title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="9" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                    <p class="mt-2">Belum ada data kasus</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                <small class="text-muted" id="infoHalaman"></small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const rowsPerPage = 10;
+    const tbody = document.getElementById('tabelBody');
+    const pagination = document.getElementById('pagination');
+    const infoHalaman = document.getElementById('infoHalaman');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    let currentPage = 1;
+
+    function showPage(page) {
+        currentPage = page;
+        const start = (page - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+
+        rows.forEach((row, i) => {
+            row.style.display = (i >= start && i < end) ? '' : 'none';
+        });
+
+        infoHalaman.textContent = `Menampilkan ${start + 1}–${Math.min(end, rows.length)} dari ${rows.length} data`;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        pagination.innerHTML = '';
+
+        // Prev
+        const prev = document.createElement('li');
+        prev.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+        prev.innerHTML = `<a class="page-link" href="#">&laquo;</a>`;
+        prev.addEventListener('click', e => { e.preventDefault(); if (currentPage > 1) showPage(currentPage - 1); });
+        pagination.appendChild(prev);
+
+        // Nomor halaman (tampilkan max 5 halaman sekitar current)
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + 4);
+        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+        for (let i = startPage; i <= endPage; i++) {
+            const li = document.createElement('li');
+            li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+            li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+            const page = i;
+            li.addEventListener('click', e => { e.preventDefault(); showPage(page); });
+            pagination.appendChild(li);
+        }
+
+        // Next
+        const next = document.createElement('li');
+        next.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+        next.innerHTML = `<a class="page-link" href="#">&raquo;</a>`;
+        next.addEventListener('click', e => { e.preventDefault(); if (currentPage < totalPages) showPage(currentPage + 1); });
+        pagination.appendChild(next);
+    }
+
+    if (rows.length > 0 && totalPages > 1) {
+        showPage(1);
+    }
+})();
+</script>
+{% endblock %}

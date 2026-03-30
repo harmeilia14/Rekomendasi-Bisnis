@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+
+{% block title %}Pengaturan Bobot - Dashboard Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .bobot-preview {
+        height: 40px;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        margin-top: 15px;
+    }
+    .bobot-segment {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 0.85rem;
+        transition: all 0.3s;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom border-0">
+                <div class="card-header text-white" style="background: #D2691E;">
+                    <h4 class="mb-0">
+                        <i class="bi bi-sliders"></i> Pengaturan Bobot CBR
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Info -->
+                    <div class="alert alert-info" style="background-color:#f0210f; border-color:#915a2b; color:#e7e1e1;">
+                        <i class="bi bi-info-circle"></i> 
+                        <strong>Penting:</strong> Total semua bobot harus = 1.0 (100%)
+                    </div>
+
+                    <form action="/pengaturan-bobot" method="POST" id="bobotForm">
+                        <div class="row">
+                            <!-- Bobot Modal -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-cash-stack text-success"></i> Bobot Modal
+                                </label>
+                                <input type="number" 
+                                       class="form-control bobot-input" 
+                                       name="modal" 
+                                       id="bobot_modal"
+                                       value="{{ bobot.bobot_modal }}" 
+                                       step="0.01" 
+                                       min="0" 
+                                       max="1"
+                                       required>
+                                <div class="form-text">
+                                    Seberapa penting modal dalam perhitungan
+                                </div>
+                            </div>
+
+                            <!-- Bobot Bidang -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-briefcase text-primary"></i> Bobot Bidang Usaha
+                                </label>
+                                <input type="number" 
+                                       class="form-control bobot-input" 
+                                       name="bidang" 
+                                       id="bobot_bidang"
+                                       value="{{ bobot.bobot_bidang }}" 
+                                       step="0.01" 
+                                       min="0" 
+                                       max="1"
+                                       required>
+                                <div class="form-text">
+                                    Seberapa penting bidang usaha dalam perhitungan
+                                </div>
+                            </div>
+
+                            <!-- Bobot Lokasi -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-geo-alt text-danger"></i> Bobot Lokasi Usaha
+                                </label>
+                                <input type="number" 
+                                       class="form-control bobot-input" 
+                                       name="lokasi" 
+                                       id="bobot_lokasi"
+                                       value="{{ bobot.bobot_lokasi }}" 
+                                       step="0.01" 
+                                       min="0" 
+                                       max="1"
+                                       required>
+                                <div class="form-text">
+                                    Seberapa penting lokasi usaha dalam perhitungan
+                                </div>
+                            </div>
+
+                            <!-- Bobot Kecamatan -->
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-pin-map text-warning"></i> Bobot Kecamatan
+                                </label>
+                                <input type="number" 
+                                       class="form-control bobot-input" 
+                                       name="kecamatan" 
+                                       id="bobot_kecamatan"
+                                       value="{{ bobot.bobot_kecamatan }}" 
+                                       step="0.01" 
+                                       min="0" 
+                                       max="1"
+                                       required>
+                                <div class="form-text">
+                                    Seberapa penting kecamatan dalam perhitungan
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Preview -->
+                        <!-- <div class="mb-4">
+                            <label class="form-label fw-bold">Preview Distribusi Bobot:</label>
+                            <div class="bobot-preview">
+                                <div class="bobot-segment bg-success" id="preview_modal" style="width: {{ bobot.bobot_modal * 100 }}%">
+                                    Modal
+                                </div>
+                                <div class="bobot-segment bg-primary" id="preview_bidang" style="width: {{ bobot.bobot_bidang * 100 }}%">
+                                    Bidang
+                                </div>
+                                <div class="bobot-segment bg-danger" id="preview_lokasi" style="width: {{ bobot.bobot_lokasi * 100 }}%">
+                                    Lokasi
+                                </div>
+                                <div class="bobot-segment bg-warning" id="preview_kecamatan" style="width: {{ bobot.bobot_kecamatan * 100 }}%">
+                                    Kec.
+                                </div>
+                            </div>
+                            <p class="text-center mt-2 mb-0">
+                                <span class="badge bg-secondary" id="total_badge">
+                                    Total: <span id="total_bobot">1.00</span>
+                                </span>
+                            </p>
+                        </div> -->
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg" id="submitBtn" style="background: #D2691E; color: white;">
+                                <i class="bi bi-save"></i> Simpan Bobot
+                            </button>
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card card-custom border-0 mt-4">
+                <div class="card-body">
+                    <h6 style="color: #8B4513;">
+                        <i class="bi bi-lightbulb"></i> Tips Pengaturan Bobot:
+                    </h6>
+                    <ul class="mb-0 small">
+                        <li>Berikan bobot lebih tinggi pada faktor yang paling penting</li>
+                        <li>Bobot Modal biasanya paling tinggi (0.3 - 0.5)</li>
+                        <li>Total semua bobot harus tepat 1.0</li>
+                        <li>Ubah bobot secara berkala untuk meningkatkan akurasi</li>
+                        <li>Bobot default: Modal 0.4, Bidang 0.3, Lokasi 0.2, Kecamatan 0.1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Real-time validation dan preview
+const inputs = document.querySelectorAll('.bobot-input');
+const totalBadge = document.getElementById('total_badge');
+const totalText = document.getElementById('total_bobot');
+const submitBtn = document.getElementById('submitBtn');
+
+function updatePreview() {
+    let total = 0;
+    
+    inputs.forEach(input => {
+        const value = parseFloat(input.value) || 0;
+        total += value;
+        
+        // Update preview width
+        const previewId = 'preview_' + input.name;
+        const previewElement = document.getElementById(previewId);
+        if (previewElement) {
+            previewElement.style.width = (value * 100) + '%';
+        }
+    });
+    
+    // Update total display
+    totalText.textContent = total.toFixed(2);
+    
+    // Validasi
+    if (Math.abs(total - 1.0) < 0.01) {
+        totalBadge.className = 'badge bg-success';
+        submitBtn.disabled = false;
+    } else {
+        totalBadge.className = 'badge bg-danger';
+        submitBtn.disabled = true;
+    }
+}
+
+inputs.forEach(input => {
+    input.addEventListener('input', updatePreview);
+});
+
+// Initial update
+updatePreview();
+</script>
+{% endblock %}
